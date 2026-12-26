@@ -64,6 +64,11 @@ Tested outside the game only. Look at:
 ## 1.0.1
 The button to hand over dirty money works on the first press after typing an amount.
 
+## 1.0.2: fixes
+- The money of a sale or a refund is no longer lost when the owner leaves the server at that moment. Needs rsg-core 2.24.0.
+- Dirty money that could not be put in the machine because of a database error always comes back too.
+- Unused styles are gone.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

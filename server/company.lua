@@ -72,7 +72,7 @@ W.on('buy', function(src, shown)
     local ok, n = pcall(MySQL.update.await, "UPDATE rsg_carwash SET owner = ?, owner_name = ?, price = ?, data = ? WHERE id = 1 AND owner = ''", { cid, name, price, json.encode(d) })
     trading = false
     if not ok or n ~= 1 then
-        core:AddMoney(src, 'bank', price, 'refund:carwash')
+        core:PayCharacter(cid, 'bank', price, 'refund:carwash')
         return fail('err_generic')
     end
     W.owner, W.ownerName, W.price, W.d = cid, name, price, d
@@ -99,8 +99,8 @@ W.on('sell', function(src, shown)
         W.d.safe = W.d.safe + safe
         return fail('err_generic')
     end
-    if back > 0 then core:AddMoney(src, 'bank', back, 'refund:carwash') end
-    if safe > 0 then core:AddMoney(src, 'bank', safe, 'business:carwash') end
+    if back > 0 then core:PayCharacter(cid, 'bank', back, 'refund:carwash') end
+    if safe > 0 then core:PayCharacter(cid, 'bank', safe, 'business:carwash') end
     W.log(Config.LogOwner, 'sold', src, 'Car wash sold', 'alert', { { name = 'Returned', value = '$' .. back }, { name = 'Safe', value = '$' .. safe } })
     return { ok = true, close = true, msg = 'sold', args = { back + safe } }
 end)

@@ -64,7 +64,7 @@ W.on('launder', function(src, amount, kind, loss)
     local ok, id = pcall(MySQL.insert.await, 'INSERT INTO rsg_carwash_batches (citizenid, kind, amount, back, cut, ready) VALUES (?, ?, ?, ?, ?, ?)', { cid, kind, amount, b.back, b.cut, b.ready })
     batches[hold], adding[cid] = nil, nil
     if not ok or not id then
-        if core:GetCitizenId(src) == cid then core:AddMoney(src, 'dirty', amount, 'transfer:launder') else core:OfflineMoney(cid, 'dirty', amount, 'transfer:launder') end
+        core:PayCharacter(cid, 'dirty', amount, 'transfer:launder')
         return fail('err_generic')
     end
     b.id = id
