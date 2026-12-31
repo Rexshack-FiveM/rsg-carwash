@@ -35,6 +35,9 @@ The button to hand over dirty money works on the first press after typing an amo
 - Dirty money that could not be put in the machine because of a database error always comes back too.
 - Unused styles are gone.
 
+## 1.1.0: the owner on the map
+The icon on the map shows who owns the business: Hands On Car Wash (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. `Config.BlipOwner` sets how it is written; `false` leaves the owner out.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

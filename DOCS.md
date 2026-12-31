@@ -1,6 +1,6 @@
 # rsg-carwash: documentation
 
-Version 1.0.1. Places come from the game's scripts `am_mp_sb_car_wash.c` and `fm_content_car_wash_detailing.c`. The server decides about money, places, times and heat; the client shows them.
+Version 1.1.0. Places come from the game's scripts `am_mp_sb_car_wash.c` and `fm_content_car_wash_detailing.c`. The server decides about money, places, times and heat; the client shows them.
 
 ## Files
 | File | What it does |
@@ -68,6 +68,9 @@ The button to hand over dirty money works on the first press after typing an amo
 - The money of a sale or a refund is no longer lost when the owner leaves the server at that moment. Needs rsg-core 2.24.0.
 - Dirty money that could not be put in the machine because of a database error always comes back too.
 - Unused styles are gone.
+
+## Owner on the map (1.1.0)
+The icon on the map shows who owns the business: Hands On Car Wash (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. `Config.BlipOwner` sets how it is written; `false` leaves the owner out. The server sends the name saved with the purchase (`owner_name`). Not tested in game yet.
 
 ## Support
 - https://buymeacoffee.com/rexshack

@@ -78,6 +78,7 @@ Config.Raid = {
 Config.Reputation = { job = { citizen = 2 }, launder = { street = 1, citizen = -1 }, launderFrom = 1000, launderMinutes = 60 } -- needs rsg-reputation. false for none. launder: for at least so many dollars, once in so many minutes
 
 Config.Blip = { sprite = 100, colour = 3, scale = 0.8 } -- everybody sees it. false for none
+Config.BlipOwner = '%s (%s)' -- name on the map once it has an owner: the business, then the owner. false leaves the owner out
 
 Config.LogRows = 30          -- lines of history on the page
 Config.LogKeepDays = 30
